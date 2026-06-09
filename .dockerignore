@@ -1,0 +1,15 @@
+# Không copy vào Docker image (dùng volumes)
+.git
+.gitignore
+*.log
+*.sql
+node_modules
+.env
+docker-start.ps1
+docker-stop.ps1
+setup.php
+create-db.sql
+wp-content/cache
+wp-content/upgrade
+wp-content/uploads/wc-logs
+wp-admin

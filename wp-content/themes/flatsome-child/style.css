@@ -1,0 +1,500 @@
+/*
+ Theme Name:   Flatsome Child – WebLaptop
+ Theme URI:    http://weblaptop.loc
+ Description:  Child theme of Flatsome - Giao diện bán laptop cũ giống laptopcugiare
+ Author:       WebLaptop
+ Template:     flatsome
+ Version:      1.0.0
+ Text Domain:  flatsome-child
+*/
+
+/* ================================================================
+   BIẾN MÀU SẮC – Khớp laptopcugiare
+   ================================================================ */
+:root {
+    --wl-primary:   #10B981;   /* Xanh emerald */
+    --wl-secondary: #1a1a1a;   /* Đen đậm */
+    --wl-accent:    #ef4444;   /* Đỏ flash sale / badge */
+    --wl-gray-50:   #f9fafb;
+    --wl-gray-100:  #f3f4f6;
+    --wl-gray-400:  #9ca3af;
+    --wl-gray-500:  #6b7280;
+    --wl-radius:    0.75rem;   /* 12px */
+    --wl-container: 1230px;
+    --wl-shadow:    0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+    --wl-shadow-lg: 0 10px 25px rgba(0,0,0,.12);
+}
+
+/* ================================================================
+   OVERRIDE FLATSOME – Màu primary
+   ================================================================ */
+:root {
+    --color-primary: #10B981 !important;
+}
+.button.primary, .button.primary:hover,
+a.button.primary, input[type="submit"],
+.button-primary { background: var(--wl-primary) !important; color: #000 !important; }
+
+/* ================================================================
+   CONTAINER – 1230px như laptopcugiare
+   ================================================================ */
+.container, .row .row, .ubermenu .container {
+    max-width: var(--wl-container) !important;
+}
+
+/* ================================================================
+   HEADER OVERRIDE
+   ================================================================ */
+
+/* Top bar */
+.header-top-bar { background: var(--wl-secondary) !important; }
+.header-top-bar, .header-top-bar a { color: rgba(255,255,255,.75) !important; font-size: 11px; }
+.header-top-bar a:hover { color: var(--wl-primary) !important; }
+
+/* Header main bg */
+.header-main { background: var(--wl-secondary) !important; }
+.header-main .nav-top-link,
+.header-main .nav-top > li > a { color: #fff !important; }
+
+/* Header nav bar (below logo row) */
+.header-bottom { background: #fff !important; border-bottom: 1px solid #f3f4f6; }
+.header-bottom .nav-top > li > a { color: var(--wl-secondary) !important; font-weight: 700; font-size: 13px; }
+.header-bottom .nav-top > li > a:hover { color: var(--wl-primary) !important; }
+
+/* Search bar */
+.header-search-form input[type="text"],
+.header-search input[type="search"] {
+    background: rgba(255,255,255,.1) !important;
+    border: 1px solid rgba(255,255,255,.15) !important;
+    border-radius: 9999px !important;
+    color: #fff !important;
+    padding: 10px 20px !important;
+}
+.header-search-form input::placeholder { color: rgba(255,255,255,.5) !important; }
+.header-search-form button { background: var(--wl-primary) !important; border-radius: 9999px !important; color: #000 !important; }
+
+/* Cart icon */
+.header-cart .icon-cart svg, .header-cart .icon-cart:before { color: #fff !important; }
+.cart-count { background: var(--wl-primary) !important; color: #000 !important; }
+
+/* Category menu trigger (giống nút xanh "DANH MỤC SP") */
+.wl-cat-trigger {
+    background: var(--wl-primary);
+    color: #000 !important;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 50px;
+    cursor: pointer;
+}
+
+/* Mega menu sidebar */
+.ubermenu .ubermenu-column,
+.nav .mega-menu .sub-column { background: var(--wl-secondary) !important; }
+
+/* ================================================================
+   TRANG CHỦ – Hero Slider
+   ================================================================ */
+.wl-hero {
+    position: relative;
+    margin-bottom: 32px;
+    overflow: hidden;
+    border-radius: 0;
+}
+.wl-hero .ux-slider,
+.wl-hero .slider { height: 450px !important; }
+.wl-hero .slide-image img { height: 450px !important; object-fit: cover; }
+.wl-hero .slide-overlay {
+    background: linear-gradient(to right, rgba(0,0,0,.6), transparent) !important;
+}
+.wl-hero .slide-title { font-size: 3rem !important; font-weight: 900 !important; font-style: italic; }
+.wl-hero .slide-btn a {
+    background: #fff !important;
+    color: #000 !important;
+    border-radius: 9999px !important;
+    font-weight: 900 !important;
+    padding: 12px 32px !important;
+}
+.wl-hero .slide-btn a:hover { background: var(--wl-primary) !important; }
+
+/* ================================================================
+   SECTION HEADING CHUNG (dòng kẻ primary dưới tiêu đề)
+   ================================================================ */
+.wl-section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--wl-primary);
+    padding-bottom: 10px;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.wl-section-heading h2 {
+    font-size: 1.2rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    color: var(--wl-secondary) !important;
+    margin: 0 !important;
+}
+.wl-section-heading .wl-brand-links {
+    display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px;
+}
+.wl-section-heading .wl-brand-links a {
+    color: var(--wl-gray-500); font-weight: 700; transition: color .15s;
+}
+.wl-section-heading .wl-brand-links a:hover { color: var(--wl-primary); }
+.wl-section-heading .wl-view-all {
+    color: #2563eb; font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.wl-section-heading .wl-view-all:hover { text-decoration: underline; }
+
+/* ================================================================
+   FLASH SALE SECTION
+   ================================================================ */
+.wl-flash-sale {
+    background: #fff;
+    border-radius: var(--wl-radius);
+    padding: 32px;
+    margin-bottom: 48px;
+    box-shadow: var(--wl-shadow-lg);
+    border: 1px solid var(--wl-gray-100);
+    position: relative;
+    overflow: hidden;
+}
+.wl-flash-sale::before {
+    content: '';
+    position: absolute; top: -64px; right: -64px;
+    width: 256px; height: 256px;
+    background: rgba(239,68,68,.05); border-radius: 50%;
+}
+.wl-flash-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px; flex-wrap: wrap; gap: 16px;
+}
+.wl-flash-icon {
+    width: 56px; height: 56px;
+    background: var(--wl-accent); color: #fff;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 8px 20px rgba(239,68,68,.3);
+    transform: rotate(3deg);
+    animation: wlBounce 1.5s infinite;
+    flex-shrink: 0;
+}
+@keyframes wlBounce {
+    0%,100% { transform: rotate(3deg) translateY(0); }
+    50%      { transform: rotate(3deg) translateY(-4px); }
+}
+.wl-flash-title h2 {
+    font-size: 1.8rem !important; font-weight: 900 !important;
+    font-style: italic; color: var(--wl-secondary) !important;
+    line-height: 1.1; margin: 0 0 2px !important;
+}
+.wl-flash-title p {
+    font-size: 10px; font-weight: 700; color: var(--wl-accent);
+    text-transform: uppercase; letter-spacing: .12em; margin: 0 !important;
+}
+.wl-countdown { display: flex; align-items: center; gap: 8px; }
+.wl-countdown-label {
+    font-size: 11px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--wl-gray-400);
+}
+.wl-countdown-block {
+    display: flex; align-items: center; gap: 6px;
+}
+.wl-countdown-digit {
+    width: 40px; height: 40px;
+    background: var(--wl-secondary); color: #fff;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; font-family: monospace;
+    box-shadow: inset 0 1px 3px rgba(255,255,255,.1);
+}
+.wl-countdown-sep { font-size: 18px; font-weight: 900; color: var(--wl-secondary); }
+
+/* ================================================================
+   PRODUCT GRID – 5 cột
+   ================================================================ */
+.wl-product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+@media (max-width: 1024px) { .wl-product-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 768px)  { .wl-product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+/* ================================================================
+   PRODUCT CARD – Clone laptopcugiare
+   ================================================================ */
+.wl-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--wl-gray-100);
+    border-radius: var(--wl-radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: box-shadow .3s, transform .2s;
+}
+.wl-card:hover { box-shadow: var(--wl-shadow-lg); }
+.wl-card a.wl-card-link {
+    position: absolute; inset: 0; z-index: 35;
+    display: block;
+}
+
+/* Badge giảm giá */
+.wl-badge-sale {
+    position: absolute; top: 8px; left: 8px; z-index: 40;
+    background: var(--wl-accent); color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 7px; border-radius: 3px;
+    line-height: 1;
+}
+
+/* Ảnh sản phẩm */
+.wl-card-img {
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background: var(--wl-gray-50);
+    border-radius: 8px;
+    margin: 16px 16px 12px;
+    position: relative; z-index: 10;
+}
+.wl-card-img img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    transition: transform .5s;
+}
+.wl-card:hover .wl-card-img img { transform: scale(1.05); }
+
+/* Nội dung card */
+.wl-card-body {
+    flex: 1; padding: 0 16px; z-index: 10; position: relative;
+}
+.wl-card-name {
+    font-size: 13px; font-weight: 600;
+    line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 2.8em;
+    color: var(--wl-secondary);
+    margin: 0 0 6px;
+    transition: color .15s;
+}
+.wl-card:hover .wl-card-name { color: var(--wl-primary); }
+
+/* Rating */
+.wl-card-rating {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 10px; margin-bottom: 6px; height: 16px;
+}
+.wl-card-rating .stars { color: #f59e0b; font-weight: 700; }
+.wl-card-rating .count { color: var(--wl-gray-400); }
+
+/* Giá */
+.wl-card-price { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.wl-price-sale  { color: var(--wl-primary); font-size: 17px; font-weight: 900; line-height: 1; }
+.wl-price-old   { color: var(--wl-gray-400); font-size: 11px; text-decoration: line-through; }
+
+/* Tags (trả góp, có sẵn) */
+.wl-card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.wl-tag {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .04em; padding: 2px 6px; border-radius: 3px;
+    border: 1px solid;
+    line-height: 1.5;
+}
+.wl-tag-blue   { background: #eff6ff; color: #2563eb; border-color: #bfdbfe; }
+.wl-tag-green  { background: #f0fdf4; color: #16a34a; border-color: #bbf7d0; font-style: italic; }
+.wl-tag-orange { background: #fff7ed; color: #ea580c; border-color: #fed7aa; }
+
+/* Nút xem chi tiết */
+.wl-card-footer { padding: 0 16px 16px; margin-top: auto; z-index: 40; position: relative; }
+.wl-card-btn {
+    display: block; width: 100%;
+    text-align: center;
+    padding: 8px;
+    border: 1px solid var(--wl-gray-100);
+    border-radius: 6px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase;
+    background: var(--wl-gray-50);
+    color: var(--wl-gray-500);
+    transition: all .2s;
+    cursor: pointer;
+}
+.wl-card:hover .wl-card-btn {
+    background: var(--wl-primary);
+    border-color: var(--wl-primary);
+    color: #000;
+}
+
+/* Hover overlay – specs (desktop only) */
+.wl-card-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,.85); color: #fff;
+    padding: 16px;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all .3s;
+    z-index: 60;
+    font-size: 11px;
+    display: flex; flex-direction: column;
+    overflow: auto;
+    pointer-events: none;
+}
+@media (max-width: 768px) { .wl-card-overlay { display: none !important; } }
+.wl-card:hover .wl-card-overlay { opacity: 1; transform: translateY(0); }
+.wl-overlay-title {
+    color: var(--wl-primary); font-weight: 700; font-size: 13px; margin-bottom: 8px;
+}
+.wl-overlay-specs { list-style: none; padding: 0; margin: 0 0 12px; }
+.wl-overlay-specs li {
+    padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+    display: flex; gap: 6px;
+}
+.wl-overlay-specs li span.label { color: rgba(255,255,255,.45); min-width: 40px; }
+.wl-overlay-gift {
+    margin-top: auto;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+.wl-overlay-gift .gift-title { color: var(--wl-primary); font-weight: 700; margin-bottom: 4px; }
+.wl-overlay-gift p { color: rgba(255,255,255,.8); font-size: 10px; margin: 0; }
+
+/* ================================================================
+   NEWS GRID
+   ================================================================ */
+.wl-news-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+@media (max-width: 1024px) { .wl-news-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .wl-news-grid { grid-template-columns: 1fr; } }
+
+.wl-news-card {
+    background: #fff; border-radius: var(--wl-radius);
+    overflow: hidden;
+    box-shadow: var(--wl-shadow);
+    border: 1px solid var(--wl-gray-100);
+    transition: box-shadow .4s;
+}
+.wl-news-card:hover { box-shadow: var(--wl-shadow-lg); }
+.wl-news-thumb {
+    position: relative; height: 192px; overflow: hidden;
+}
+.wl-news-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .7s;
+}
+.wl-news-card:hover .wl-news-thumb img { transform: scale(1.08); }
+.wl-news-date {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--wl-primary); color: #000;
+    font-size: 10px; font-weight: 900;
+    padding: 3px 8px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: .04em;
+}
+.wl-news-body { padding: 18px; }
+.wl-news-title {
+    font-weight: 900; font-size: 14px; line-height: 1.4;
+    color: var(--wl-secondary);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 8px;
+    transition: color .15s;
+}
+.wl-news-card:hover .wl-news-title { color: var(--wl-primary); }
+.wl-news-excerpt {
+    font-size: 12px; color: var(--wl-gray-500); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; margin: 0 0 14px;
+}
+.wl-news-readmore {
+    font-size: 10px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--wl-secondary);
+    display: flex; align-items: center; gap: 6px;
+}
+.wl-news-readmore svg { transition: transform .2s; }
+.wl-news-card:hover .wl-news-readmore svg { transform: translateX(3px); }
+
+/* ================================================================
+   PRODUCT SECTION WRAPPER
+   ================================================================ */
+.wl-product-section { margin-bottom: 48px; }
+
+/* Override Flatsome product default */
+.products .product-small .box-image { display: none; }
+/* Tắt Flatsome's default card khi dùng wl-card */
+.products .product { padding: 0 !important; }
+
+/* ================================================================
+   MOBILE RESPONSIVE
+   ================================================================ */
+@media (max-width: 640px) {
+    .wl-flash-sale { padding: 20px; }
+    .wl-flash-header { flex-direction: column; align-items: flex-start; }
+    .wl-hero .ux-slider, .wl-hero .slider { height: 220px !important; }
+    .wl-hero .slide-image img { height: 220px !important; }
+    .wl-hero .slide-title { font-size: 1.5rem !important; }
+}
+
+/* ================================================================
+   SECTION CÁM KẾT (Policy Icons)
+   ================================================================ */
+.wl-policy {
+    background: #fff;
+    border-radius: var(--wl-radius);
+    padding: 24px 32px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    border: 1px solid var(--wl-gray-100);
+}
+@media (max-width: 768px) { .wl-policy { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .wl-policy { grid-template-columns: 1fr; } }
+
+.wl-policy-item {
+    display: flex; align-items: flex-start; gap: 14px;
+}
+.wl-policy-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--wl-gray-50);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+}
+.wl-policy-text h4 {
+    font-size: 13px; font-weight: 900; color: var(--wl-secondary);
+    margin: 0 0 3px;
+}
+.wl-policy-text p {
+    font-size: 11px; color: var(--wl-gray-500); margin: 0; line-height: 1.5;
+}
+
+/* ================================================================
+   UTILITIES
+   ================================================================ */
+.wl-section-wrap { max-width: var(--wl-container); margin: 0 auto; padding: 0 16px; }
+.wl-mb-12 { margin-bottom: 48px !important; }
+
+/* Breadcrumb */
+.woocommerce-breadcrumb { font-size: 12px; color: var(--wl-gray-400); padding: 8px 0; }
+
+/* Animations */
+@keyframes wlPulse {
+    0%, 100% { opacity: 1; } 50% { opacity: .5; }
+}
+.wl-pulse { animation: wlPulse 2s infinite; }

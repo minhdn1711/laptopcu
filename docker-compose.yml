@@ -1,0 +1,111 @@
+# ══════════════════════════════════════════════════════════
+#   WebLaptop – Docker Compose
+#   Services: wordpress (Apache+PHP8.2) · mysql · phpmyadmin
+#   Chạy: docker-compose up -d
+#   Dừng: docker-compose down
+#   URL:  http://localhost:8080
+#   PMA:  http://localhost:8081
+# ══════════════════════════════════════════════════════════
+
+services:
+
+  # ──────────────────────────────────────
+  # 1. MySQL Database
+  # ──────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: weblaptop_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE:      ${DB_NAME}
+      MYSQL_USER:          ${DB_USER}
+      MYSQL_PASSWORD:      ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/custom.cnf:ro
+    ports:
+      - "${PORT_DB:-3307}:3306"
+    networks:
+      - wl_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ──────────────────────────────────────
+  # 2. WordPress (Apache + PHP 8.2)
+  # ──────────────────────────────────────
+  wordpress:
+    image: wordpress:php8.2-apache
+    container_name: weblaptop_wp
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST:     ${DB_HOST}:3306
+      WORDPRESS_DB_NAME:     ${DB_NAME}
+      WORDPRESS_DB_USER:     ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: wl_
+      WORDPRESS_DEBUG:       0
+      # PHP settings
+      PHP_MEMORY_LIMIT:      256M
+      UPLOAD_MAX_FILESIZE:   64M
+      POST_MAX_SIZE:         64M
+      MAX_EXECUTION_TIME:    300
+    volumes:
+      # Mount toàn bộ wp-content (themes, plugins, uploads)
+      - ./wp-content:/var/www/html/wp-content
+      # Mount wp-config.php tùy chỉnh
+      - ./wp-config-docker.php:/var/www/html/wp-config.php
+      # PHP config tuỳ chỉnh
+      - ./docker/php/custom.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+      # Apache config
+      - ./docker/apache/000-default.conf:/etc/apache2/sites-available/000-default.conf:ro
+    ports:
+      - "${PORT_WP:-8080}:80"
+    networks:
+      - wl_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/wp-login.php"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ──────────────────────────────────────
+  # 3. phpMyAdmin
+  # ──────────────────────────────────────
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: weblaptop_pma
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PMA_HOST:     db
+      PMA_PORT:     3306
+      PMA_USER:     ${DB_USER}
+      PMA_PASSWORD: ${DB_PASSWORD}
+      PMA_ABSOLUTE_URI: http://localhost:${PORT_PMA:-8081}/
+      UPLOAD_LIMIT: 128M
+    ports:
+      - "${PORT_PMA:-8081}:80"
+    networks:
+      - wl_network
+
+# ──────────────────────────────────────
+# Volumes & Networks
+# ──────────────────────────────────────
+volumes:
+  db_data:
+    driver: local
+
+networks:
+  wl_network:
+    driver: bridge
